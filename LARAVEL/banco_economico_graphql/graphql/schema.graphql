@@ -1,0 +1,17 @@
+type Cuenta {
+  id: ID!
+  cuenta: String!
+  ci: String!
+  nombres: String!
+  apellidos: String!
+  saldo: Float!
+}
+
+type Query {
+  cuenta(cuenta: String!): Cuenta @field(resolver: "App\\GraphQL\\Resolvers\\CuentaResolver@obtener")
+}
+
+type Mutation {
+  actualizarSaldo(cuenta: String!, nuevoSaldo: Float!): Cuenta
+    @field(resolver: "App\\GraphQL\\Resolvers\\CuentaResolver@actualizarSaldo")
+}
